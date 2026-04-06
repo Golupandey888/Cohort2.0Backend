@@ -8,7 +8,7 @@ const[notes,setNotes] =useState([
 console.log("hello integration")
 
 function fetchNotes(){
-  axios.get('http://localhost:3000/api/notes').then((res)=>{
+  axios.get('https://frontend-backend-zabs.onrender.com/api/notes').then((res)=>{
   setNotes(res.data.notes)
 })
 }
@@ -24,7 +24,7 @@ function handeleSubmit(e){
 
   console.log(title.value,description.value)
 
-  axios.post("http://localhost:3000/api/notes",{
+  axios.post("https://frontend-backend-zabs.onrender.com/api/notes",{
     
     title:title.value,
     description: description.value
@@ -34,7 +34,7 @@ function handeleSubmit(e){
   })
 }
 function handleDeleteNote(noteId){
-axios.delete("http://localhost:3000/api/notes/" +noteId).then(res=>{
+axios.delete("https://frontend-backend-zabs.onrender.com//api/notes/" +noteId).then(res=>{
   console.log(res.data)
   fetchNotes()
 })
